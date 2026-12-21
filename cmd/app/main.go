@@ -22,7 +22,6 @@ import "C"
 
 import (
 	"net/http"
-	_ "net/http/pprof"
 	"os"
 	"time"
 
@@ -39,6 +38,10 @@ import (
 func main() {
 	initLogger()
 	defer config.CloseLogging()
+
+	// Start the health endpoint before external services initialize so the
+	// hosting platform can detect that the container is alive during startup.
+	startHTTPServer()
 
 	shutdownPlatforms, err := platforms.Init()
 	if err != nil {
@@ -83,34 +86,34 @@ func main() {
 
 	modules.Init(core.Bot, core.Assistants)
 
-	startHTTPServer()
-
 	core.Bot.Idle()
 }
 
 func startHTTPServer() {
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	mux := http.NewServeMux()
+	healthHandler := func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte("ok"))
-	})
+		_, _ = w.Write([]byte("ok"))
+	}
+	mux.HandleFunc("/", healthHandler)
+	mux.HandleFunc("/health", healthHandler)
+	mux.HandleFunc("/healthz", healthHandler)
+
+	server := &http.Server{
+		Addr:              "0.0.0.0:" + config.Port,
+		Handler:           mux,
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      10 * time.Second,
+		IdleTimeout:       60 * time.Second,
+	}
+
 	go func() {
-		addr := "0.0.0.0:" + config.Port
-		if err := http.ListenAndServe(addr, nil); err != nil {
+		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			gologging.Error("HTTP server error: " + err.Error())
 		}
 	}()
-	go selfPing()
-}
-
-func selfPing() {
-	time.Sleep(10 * time.Second) // wait for server to start
-	for {
-		resp, err := http.Get("http://localhost:" + config.Port + "/")
-		if err == nil {
-			resp.Body.Close()
-		}
-		time.Sleep(5 * time.Minute)
-	}
 }
 
 func initLogger() {
@@ -135,7 +138,6 @@ func refreshDirs() error {
 	}
 
 	for _, dir := range dirs {
-
 		if err := os.RemoveAll(dir); err != nil {
 			return err
 		}
