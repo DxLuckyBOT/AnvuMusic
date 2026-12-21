@@ -109,7 +109,7 @@ func loadConfig() {
 	SpotifyClientSecret = getString("SPOTIFY_CLIENT_SECRET", "")
 
 	DefaultLang = getString("DEFAULT_LANG", "en")
-	DurationLimit = int(getInt64("DURATION_LIMIT", 3600)) // In seconds
+	DurationLimit = int(getInt64("DURATION_LIMIT", 3600))
 	LeaveOnDemoted = getBool("LEAVE_ON_DEMOTED", false)
 	QueueLimit = int(getInt64("QUEUE_LIMIT", 10))
 	SupportChat = getString("SUPPORT_CHAT", "https://t.me/+t4FSZuy7t_VmOWE9")
@@ -145,7 +145,7 @@ func validateConfig() {
 		logger.Fatal("API_HASH is required but missing!")
 	}
 	if LoggerID == 0 {
-		logger.Fatal("LOGGER_ID is required but missing!")
+		logger.Warn("LOGGER_ID is not configured; log-channel delivery may be unavailable.")
 	}
 	if MongoURI == "" {
 		logger.Fatal("MONGO_DB_URI is required but missing!")
