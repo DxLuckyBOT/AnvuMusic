@@ -22,7 +22,6 @@ RUN chmod +x install.sh && \
     ./install.sh -n --quiet --skip-summary && \
     CGO_ENABLED=1 go build -v -trimpath -ldflags="-w -s" -o app ./cmd/app/
 
-
 FROM debian:bookworm-slim
 
 RUN apt-get update && \
@@ -40,11 +39,11 @@ RUN curl -fL \
       -o /usr/local/bin/yt-dlp && \
     chmod 0755 /usr/local/bin/yt-dlp && \
     curl -fsSL https://deno.land/install.sh -o /tmp/deno-install.sh && \
-    sh /tmp/deno-install.sh && \
+    DENO_INSTALL=/usr/local sh /tmp/deno-install.sh && \
     rm -f /tmp/deno-install.sh
 
-ENV DENO_INSTALL=/root/.deno
-ENV PATH=$DENO_INSTALL/bin:$PATH
+ENV DENO_INSTALL=/usr/local
+ENV PATH=/usr/local/bin:$PATH
 
 RUN useradd -r -u 10001 appuser && \
     mkdir -p /app && \
