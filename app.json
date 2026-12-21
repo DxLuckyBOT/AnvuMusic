@@ -1,9 +1,15 @@
 {
     "name": "AnvuMusic",
     "description": "A Telegram bot that streams music into group voice chats with seamless playback and control.",
-    "keywords": ["telegram", "bot", "music", "go", "voice-chat"],
-    "repository": "https://github.com/Naman-Devio/AnvuMusic",
-    "website": "https://github.com/Naman-Devio/AnvuMusic",
+    "keywords": [
+        "telegram",
+        "bot",
+        "music",
+        "go",
+        "voice-chat"
+    ],
+    "repository": "https://github.com/DxLuckyBOT/AnvuMusic",
+    "website": "https://github.com/DxLuckyBOT/AnvuMusic",
     "stack": "container",
     "env": {
         "API_ID": {
@@ -26,19 +32,14 @@
             "value": "",
             "required": true
         },
-        "STRING_SESSION": {
-            "description": "A Pyrogram string session for the assistant.",
-            "value": "",
-            "required": true
-        },
         "OWNER_ID": {
             "description": "The Telegram user ID of the bot's owner.",
             "value": "",
-            "required": true
+            "required": false
         },
         "LOGGER_ID": {
-            "description": "The Telegram chat ID where logs will be sent.",
-            "value": "",
+            "description": "Optional Telegram chat ID where logs will be sent.",
+            "value": "0",
             "required": false
         },
         "DURATION_LIMIT": {
@@ -84,6 +85,21 @@
         "MAX_AUTH_USERS": {
             "description": "The maximum number of authorized users per chat.",
             "value": "25",
+            "required": false
+        },
+        "STRING_SESSIONS": {
+            "description": "One or more assistant string sessions (space- or comma-separated).",
+            "value": "",
+            "required": true
+        },
+        "PORT": {
+            "description": "HTTP health-check server port.",
+            "value": "8000",
+            "required": false
+        },
+        "SESSION_TYPE": {
+            "description": "Assistant session type, such as pyrogram or telethon.",
+            "value": "pyrogram",
             "required": false
         }
     },
