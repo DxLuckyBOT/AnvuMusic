@@ -7,7 +7,7 @@
 *A high-performance Telegram music bot powered by Go, built for seamless voice chat streaming.*
 
 [![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
-[![License](https://img.shields.io/badge/License-GPLv3-FF6B9D?style=flat-square&logo=gnu&logoColor=white)](https://github.com/Naman-Devio/AnvuMusic/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/License-GPLv3-FF6B9D?style=flat-square&logo=gnu&logoColor=white)](https://github.com/DxLuckyBOT/AnvuMusic/blob/main/LICENSE)
 [![Support Channel](https://img.shields.io/badge/Channel-@ECHOWAVESUPPORT-blue?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ECHOWAVESUPPORT)
 [![Developer](https://img.shields.io/badge/Dev-@eceqt-FF9EC4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/eceqt)
 
@@ -113,7 +113,7 @@ Set these variables in your `.env` file or environment:
 
 | Variable | Default | Description |
 |---|---|---|
-| `LOGGER_ID` | `0` | Log channel / group ID for bot logs |
+| `LOGGER_ID` | `0` | Optional log channel / group ID for bot logs |
 | `YUKI_API_KEY` | `""` | Yuki API Key for fast stream downloads (via [@MeowApiRobot](https://t.me/MeowApiRobot)) |
 | `SHRUTI_API_KEY` | `""` | Shruti API Key for streaming (via [@SHRUTIAPIBOT](https://t.me/SHRUTIAPIBOT)) |
 | `SPOTIFY_CLIENT_ID` | `""` | Spotify app client ID for Spotify link resolution |
@@ -125,7 +125,7 @@ Set these variables in your `.env` file or environment:
 | `SUPPORT_CHAT` | — | Support group invite link |
 | `SUPPORT_CHANNEL` | `https://t.me/ECHOWAVESUPPORT` | Official channel link |
 | `START_IMG_URL` | — | Custom image URL for `/start` |
-| `PING_IMG_URL` | — | Custom image URL for `/ping` |
+| `PING_IMG_URL` | — | Custom image URL for `/ping` |\n| `PORT` | `8000` | HTTP health-check server port (many hosts set this automatically) |\n| `SESSION_TYPE` | `pyrogram` | Assistant session type, such as `pyrogram` or `telethon` |
 
 ---
 
@@ -133,7 +133,7 @@ Set these variables in your `.env` file or environment:
 
 ### One-Click Heroku Deploy
 
-[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/Naman-Devio/AnvuMusic)
+[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/DxLuckyBOT/AnvuMusic)
 
 ---
 
@@ -141,7 +141,7 @@ Set these variables in your `.env` file or environment:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/Naman-Devio/AnvuMusic.git
+git clone https://github.com/DxLuckyBOT/AnvuMusic.git
 cd AnvuMusic
 
 # 2. Setup environment
@@ -161,7 +161,7 @@ docker run --env-file .env anvumusic
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/Naman-Devio/AnvuMusic.git
+git clone https://github.com/DxLuckyBOT/AnvuMusic.git
 cd AnvuMusic
 
 # 2. Install dependencies
